@@ -19,6 +19,10 @@ export const apiGatewayEnvSchema = z.object({
   NOTIFICATION_HOST: z.string(),
   NOTIFICATION_PORT: z.coerce.number().int().positive(),
   NOTIFICATION_PATH_PREFIX: z.string(),
+
+  ADMIN_HOST: z.string(),
+  ADMIN_PORT: z.coerce.number().int().positive(),
+  ADMIN_PATH_PREFIX: z.string(),
 });
 
 export type ApiGatewayEnvSchema = typeof apiGatewayEnvSchema;

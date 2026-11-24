@@ -5,6 +5,8 @@ import { DataGridProps } from "../types/data-grid-props";
 import { createDataGridFeatures } from "../utils/create-data-grid-features";
 import { normalizeDataGridProps } from "../utils/normalize-data-grid-props";
 
+export type useDataGridReturnType<TData extends RowData> = ReturnType<typeof useDataGrid<TData>>;
+
 export function useDataGrid<TData extends RowData>(props: DataGridProps<TData>) {
   const features = useMemo(() => createDataGridFeatures(props), [props]);
   const normalizedProps = useMemo(() => normalizeDataGridProps(props), [props]);

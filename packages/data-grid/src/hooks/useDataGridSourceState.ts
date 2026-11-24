@@ -1,6 +1,6 @@
-import { RowData } from "@tanstack/react-table";
+import { PaginationState, RowData } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
-import { TablePagination, TableQuery, TableResponseData, TableSort } from "@org/contracts";
+import { TableQuery, TableResponseData, TableSort } from "@org/contracts";
 import { useQuery, UseQueryOptions, type QueryKey } from "@tanstack/react-query";
 
 export interface DataGridSourceStateProps<TData extends RowData> {
@@ -17,15 +17,15 @@ export function useDataGridSourceState<TData extends RowData>(
   props: DataGridSourceStateProps<TData>,
 ) {
   const [sorting, setSorting] = useState<TableSort[]>([]);
-  const [pagination, setPagination] = useState<TablePagination>({
-    page: 1,
-    pageSize: 10,
+  const [pagination, setPagination] = useState<PaginationState>({
+    pageIndex: 1,
+    pageSize: 20,
   });
 
   const params: TableQuery = useMemo(() => {
     return {
       sorting,
-      pagination,
+      pagination: { page: pagination.pageIndex, pageSize: pagination.pageSize },
       filters: [],
     };
   }, [sorting, pagination]);

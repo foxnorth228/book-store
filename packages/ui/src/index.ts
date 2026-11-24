@@ -19,3 +19,5 @@ export { Sidebar } from "./components/ui/Sidebar";
 export { Typography } from "./components/ui/Typography";
 export { Table } from "./components/ui/Table";
 export { ReactAriaRouterProvider } from "./components/RouterProvider";
+export { Pagination } from "./components/ui/Pagination";
+export { BaseUITable } from "./components/ui/BaseUITtable";

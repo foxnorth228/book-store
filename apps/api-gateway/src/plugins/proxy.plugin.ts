@@ -27,6 +27,12 @@ const proxyPlugin = fp(async (app) => {
     prefix: env.NOTIFICATION_PATH_PREFIX,
     rewritePrefix: env.NOTIFICATION_PATH_PREFIX,
   });
+
+  await app.register(httpProxy, {
+    upstream: `http://${env.ADMIN_HOST}:${env.ADMIN_PORT}`,
+    prefix: env.ADMIN_PATH_PREFIX,
+    rewritePrefix: env.ADMIN_PATH_PREFIX,
+  });
 });
 
 export default proxyPlugin;

@@ -1,1 +1,2 @@
-export { UsersTable } from "./ui/UsersTable";
+export { UsersTable } from "./ui/UsersTable/UsersTable";
+export { UsersTranslations } from "./locales";

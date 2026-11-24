@@ -3,15 +3,18 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 import { CommonTranslations } from "../locales";
+import { UsersTranslations } from "@modules/users";
 
 export const i18nResources = {
   en: {
     common: CommonTranslations.en,
     auth: AuthTranslations.en,
+    users: UsersTranslations.en,
   },
   ru: {
     common: CommonTranslations.ru,
     auth: AuthTranslations.ru,
+    users: UsersTranslations.ru,
   },
 };
 

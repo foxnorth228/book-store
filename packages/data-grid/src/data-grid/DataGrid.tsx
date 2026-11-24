@@ -1,41 +1,63 @@
 import { memo } from "react";
-import { flexRender, type RowData } from "@tanstack/react-table";
+import { type RowData } from "@tanstack/react-table";
 
-import { Table } from "@org/ui";
+import { BaseUITable } from "@org/ui";
 
-import { useDataGrid } from "../hooks/useDataGridTable";
+import { useDataGrid } from "../hooks/useDataGrid";
 import type { DataGridProps } from "../types/data-grid-props";
+import { DataGridFooter } from "./DataGridFooter/DataGridFooter";
 
 function DataGridComponent<TData extends RowData>(props: DataGridProps<TData>) {
   const table = useDataGrid(props);
 
+  const leafColumnCount =
+    table.getVisibleLeafColumns?.().length ?? table.getAllLeafColumns().length;
+
   return (
-    <Table>
-      <Table.Header>
-        {table.getHeaderGroups().map((hg) => (
-          <Table.Row key={hg.id}>
-            {hg.headers.map((header) => (
-              <Table.Cell key={header.id}>
-                {header.isPlaceholder
-                  ? null
-                  : flexRender(header.column.columnDef.header, header.getContext())}
-              </Table.Cell>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Header>
-      <Table.Body>
-        {table.getRowModel().rows.map((row) => (
-          <Table.Row key={row.id}>
-            {row.getVisibleCells().map((cell) => (
-              <Table.Cell key={cell.id}>
-                {flexRender(cell.column.columnDef.cell, cell.getContext())}
-              </Table.Cell>
-            ))}
-          </Table.Row>
-        ))}
-      </Table.Body>
-    </Table>
+    <div>
+      <BaseUITable>
+        <BaseUITable.Header>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <BaseUITable.Row key={headerGroup.id}>
+              {headerGroup.headers.map((header) => {
+                return (
+                  <BaseUITable.Head
+                    key={header.id}
+                    colSpan={header.colSpan}
+                    scope={header.colSpan > 1 ? "colgroup" : "col"}
+                  >
+                    {header.isPlaceholder ? null : <table.FlexRender header={header} />}
+                  </BaseUITable.Head>
+                );
+              })}
+            </BaseUITable.Row>
+          ))}
+        </BaseUITable.Header>
+        <BaseUITable.Body>
+          {table.getRowModel().rows?.length ? (
+            table.getRowModel().rows.map((row) => (
+              <BaseUITable.Row
+                key={row.id}
+                data-state={row.getIsSelected?.() ? "selected" : undefined}
+              >
+                {(row.getVisibleCells?.() ?? row.getAllCells()).map((cell) => (
+                  <BaseUITable.Cell key={cell.id}>
+                    <table.FlexRender cell={cell} />
+                  </BaseUITable.Cell>
+                ))}
+              </BaseUITable.Row>
+            ))
+          ) : (
+            <BaseUITable.Row>
+              <BaseUITable.Cell colSpan={leafColumnCount} className="h-24 text-center">
+                No results.
+              </BaseUITable.Cell>
+            </BaseUITable.Row>
+          )}
+        </BaseUITable.Body>
+        <DataGridFooter table={table} />
+      </BaseUITable>
+    </div>
   );
 }
 
