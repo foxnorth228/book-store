@@ -18,14 +18,14 @@ export function useDataGridSourceState<TData extends RowData>(
 ) {
   const [sorting, setSorting] = useState<TableSort[]>([]);
   const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 1,
+    pageIndex: 0,
     pageSize: 20,
   });
 
   const params: TableQuery = useMemo(() => {
     return {
       sorting,
-      pagination: { page: pagination.pageIndex, pageSize: pagination.pageSize },
+      pagination: { page: pagination.pageIndex + 1, pageSize: pagination.pageSize },
       filters: [],
     };
   }, [sorting, pagination]);

@@ -2,6 +2,7 @@ import { DataGrid, useDataGridSource } from "@org/data-grid";
 import { FC } from "react";
 import { UsersApi } from "../../api/users.api";
 import { useColumns } from "./columns";
+import { keepPreviousData } from "@tanstack/react-query";
 
 type UsersTableProps = object;
 
@@ -10,24 +11,14 @@ export const UsersTable: FC<UsersTableProps> = () => {
 
   const tableProps = useDataGridSource({
     queryKey: ["users"],
-    queryFn: async () => {
-      try {
-        const result = await UsersApi.getUsers();
+    queryFn: async ({ pagination, sorting, filters, signal }) => {
+      const result = await UsersApi.getUsers({ pagination, sorting, filters }, { signal });
 
-        return result.data;
-      } catch (e) {
-        console.error(e);
-
-        return {
-          items: [],
-          pagination: {
-            page: 0,
-            pageSize: 20,
-            total: 0,
-            totalPages: 0,
-          },
-        };
-      }
+      return result.data;
+    },
+    options: {
+      placeholderData: keepPreviousData,
+      staleTime: 30,
     },
   });
 

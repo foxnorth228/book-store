@@ -15,3 +15,4 @@ export {
   type TableQuery,
   type TableResponse,
 } from "./table.schemas.js";
+export { serializeTableQuery } from "./table.utils.js";
