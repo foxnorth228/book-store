@@ -4,14 +4,16 @@ import { Sidebar, Typography } from "@org/ui";
 import { useMemo } from "react";
 
 import { sidebarConfig } from "../config/sidebar.config";
+import { useTranslation } from "react-i18next";
 
 export function AppSidebar() {
+  const { t } = useTranslation();
   const location = useLocation();
   const permissions = useSessionStore((state) => state.user?.permissions);
 
   const groups = useMemo(
     () =>
-      sidebarConfig
+      sidebarConfig(t)
         .map((group) => ({
           ...group,
           items: group.items.filter(
@@ -19,13 +21,13 @@ export function AppSidebar() {
           ),
         }))
         .filter((group) => group.items.length > 0),
-    [permissions],
+    [t, permissions],
   );
 
   return (
     <Sidebar>
       <Sidebar.Header>
-        <Typography variant="large">Book Store</Typography>
+        <Typography variant="large">{t((w) => w.title, { ns: "common" })}</Typography>
       </Sidebar.Header>
       <Sidebar.Content>
         {groups.map((group, index) => (

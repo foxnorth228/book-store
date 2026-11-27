@@ -1,4 +1,5 @@
 {
+  "title": "Book Store",
   "back": "Back",
   "hidePassword": "Hide password",
   "showPassword": "Show password",
@@ -13,5 +14,12 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "menus": {
+    "dashboard": "Dashboard",
+    "accessControl": "Access Control",
+    "users": "Users",
+    "roles": "Roles",
+    "permissions": "Permissions"
   }
 }
