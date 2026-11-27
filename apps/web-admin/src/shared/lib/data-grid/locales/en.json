@@ -1,0 +1,8 @@
+{
+  "rowsPerPage": "Rows per page",
+  "noResults": "No results",
+  "range": "{{start}} - {{end}} of {{total}}",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
+  "page": "Page {{page}}"
+}

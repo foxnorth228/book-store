@@ -1,17 +1,21 @@
+"use client";
+
 import { memo } from "react";
 import { type RowData } from "@tanstack/react-table";
-
 import { BaseUITable } from "@org/ui";
 
-import { useDataGrid } from "../hooks/useDataGrid";
-import type { DataGridProps } from "../types/data-grid-props";
+import { useDataGrid } from "../model/hooks/useDataGrid";
+import type { DataGridProps } from "../model/types/data-grid-props";
 import { DataGridFooter } from "./DataGridFooter/DataGridFooter";
+import { useDataGridConfig } from "../config/data-grid-config";
 
 function DataGridComponent<TData extends RowData>(props: DataGridProps<TData>) {
   const table = useDataGrid(props);
 
   const leafColumnCount =
     table.getVisibleLeafColumns?.().length ?? table.getAllLeafColumns().length;
+
+  const config = useDataGridConfig();
 
   return (
     <div>
@@ -50,13 +54,13 @@ function DataGridComponent<TData extends RowData>(props: DataGridProps<TData>) {
           ) : (
             <BaseUITable.Row>
               <BaseUITable.Cell colSpan={leafColumnCount} className="h-24 text-center">
-                No results.
+                {config.messages.noResults}
               </BaseUITable.Cell>
             </BaseUITable.Row>
           )}
         </BaseUITable.Body>
-        <DataGridFooter table={table} />
       </BaseUITable>
+      <DataGridFooter table={table} />
     </div>
   );
 }

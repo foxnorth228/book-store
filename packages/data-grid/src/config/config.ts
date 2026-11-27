@@ -1,4 +1,4 @@
-import { DataGridPaginationProps, DataGridSortingProps } from "../types/data-grid-props";
+import { DataGridPaginationProps, DataGridSortingProps } from "../model/types/data-grid-props";
 
 export const DEFAULT_DATAGRID_SORTING = {
   enabled: false,

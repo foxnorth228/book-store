@@ -4,12 +4,14 @@ import type { Key } from "react";
 
 import { getVisiblePages } from "./utils";
 import { DataGridFooterProps, DataGridFooterViewProps } from "./DataGridFooter.types";
-import { DEFAULT_PAGE_SIZE_OPTIONS } from "./config";
+import { useDataGridConfig } from "../../config/data-grid-config";
 
 export function DataGridFooter<TData extends RowData>({
   table,
-  pageSizeOptions = DEFAULT_PAGE_SIZE_OPTIONS,
+  pageSizeOptions,
 }: DataGridFooterProps<TData>) {
+  const config = useDataGridConfig();
+
   return (
     <table.Subscribe selector={(state) => state.pagination}>
       {(pagination) => (
@@ -17,7 +19,7 @@ export function DataGridFooter<TData extends RowData>({
           pagination={pagination}
           total={table.getRowCount()}
           pageCount={table.getPageCount()}
-          pageSizeOptions={pageSizeOptions}
+          pageSizeOptions={pageSizeOptions ?? config.pageSizeOptions}
           onPageChange={(pageIndex) => table.setPageIndex(pageIndex)}
           onPageSizeChange={(pageSize) => table.setPagination({ pageIndex: 0, pageSize })}
         />
@@ -34,6 +36,8 @@ export function DataGridFooterView({
   onPageChange,
   onPageSizeChange,
 }: DataGridFooterViewProps) {
+  const config = useDataGridConfig();
+
   const currentPage = pageIndex + 1;
   const canPrevious = pageIndex > 0;
   const canNext = currentPage < pageCount;
@@ -55,10 +59,15 @@ export function DataGridFooterView({
     <div className="flex w-full items-center justify-between gap-4">
       <div className="flex items-center gap-3">
         <Field orientation="horizontal" className="w-fit">
-          <Field.Label htmlFor="data-grid-page-size">Rows per page</Field.Label>
+          <Field.Label id="data-grid-page-size-label">{config.messages.rowsPerPage}</Field.Label>
 
-          <Select selectedKey={String(pageSize)} onSelectionChange={handlePageSizeChange}>
-            <Select.Trigger className="w-20" id="data-grid-page-size">
+          <Select
+            name="data-grid-page-size"
+            aria-labelledby="data-grid-page-size-label"
+            selectedKey={String(pageSize)}
+            onSelectionChange={handlePageSizeChange}
+          >
+            <Select.Trigger className="w-20">
               <Select.Value />
             </Select.Trigger>
 
@@ -66,7 +75,7 @@ export function DataGridFooterView({
               <Select.Group>
                 {options.map((size) => (
                   <Select.Item key={size} id={String(size)}>
-                    {size}
+                    {String(size)}
                   </Select.Item>
                 ))}
               </Select.Group>
@@ -75,7 +84,7 @@ export function DataGridFooterView({
         </Field>
 
         <span className="text-muted-foreground text-sm whitespace-nowrap" aria-live="polite">
-          {start}–{end} of {total}
+          {config.messages.range({ start, end, total })}
         </span>
       </div>
 
@@ -86,7 +95,7 @@ export function DataGridFooterView({
               <Pagination.Previous
                 text=""
                 size="icon"
-                aria-label="Previous page"
+                aria-label={config.messages.previousPage}
                 disabled={!canPrevious}
                 onClick={() => onPageChange(pageIndex - 1)}
               />
@@ -99,7 +108,7 @@ export function DataGridFooterView({
                 ) : (
                   <Pagination.Link
                     size="icon"
-                    aria-label={`Page ${page}`}
+                    aria-label={config.messages.page(page)}
                     aria-current={page === currentPage ? "page" : undefined}
                     isActive={page === currentPage}
                     onClick={() => onPageChange(page - 1)}
@@ -114,7 +123,7 @@ export function DataGridFooterView({
               <Pagination.Next
                 text=""
                 size="icon"
-                aria-label="Next page"
+                aria-label={config.messages.nextPage}
                 disabled={!canNext}
                 onClick={() => onPageChange(pageIndex + 1)}
               />

@@ -1,0 +1,8 @@
+{
+  "rowsPerPage": "Элементов в странице",
+  "noResults": "Нет данных",
+  "range": "{{start}} - {{end}} из {{total}}",
+  "previousPage": "Предыдущая страница",
+  "nextPage": "Следующая страница",
+  "page": "Страница {{page}}"
+}

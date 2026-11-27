@@ -2,8 +2,8 @@ import { RowData, useTable } from "@tanstack/react-table";
 import { useMemo } from "react";
 
 import { DataGridProps } from "../types/data-grid-props";
-import { createDataGridFeatures } from "../utils/create-data-grid-features";
-import { normalizeDataGridProps } from "../utils/normalize-data-grid-props";
+import { createDataGridFeatures } from "../create-data-grid-features";
+import { normalizeDataGridProps } from "../normalize-data-grid-props";
 
 export type useDataGridReturnType<TData extends RowData> = ReturnType<typeof useDataGrid<TData>>;
 

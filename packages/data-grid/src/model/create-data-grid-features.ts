@@ -8,7 +8,7 @@ import {
   sortFn_text,
   tableFeatures,
 } from "@tanstack/react-table";
-import { DataGridOptionProps } from "../types/data-grid-props";
+import { DataGridOptionProps } from "./types/data-grid-props";
 
 export const createDataGridFeatures = ({ sorting, pagination }: DataGridOptionProps) => {
   return tableFeatures({

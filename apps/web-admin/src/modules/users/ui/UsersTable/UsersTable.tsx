@@ -31,7 +31,6 @@ export const UsersTable: FC<UsersTableProps> = () => {
     },
   });
 
-  console.log(columns);
   return (
     <DataGrid
       data={tableProps.data?.items ?? []}

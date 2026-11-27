@@ -1,5 +1,5 @@
 import { PaginationState, RowData } from "@tanstack/react-table";
-import { useDataGridReturnType } from "../../hooks/useDataGrid";
+import { useDataGridReturnType } from "../../model/hooks/useDataGrid";
 
 export type PageItem = number | "ellipsis";
 

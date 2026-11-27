@@ -8,14 +8,17 @@ import { SessionProvider } from "./providers/session-provider";
 import { SettingsProvider } from "./providers/settings-provider";
 import { RouterProvider } from "@tanstack/react-router";
 import { router } from "./routing";
+import { AppDataGridConfigProvider } from "@shared/lib/data-grid";
 
 export const App = () => {
   return (
     <StrictMode>
       <SettingsProvider>
         <SessionProvider>
-          <RouterProvider router={router} />
-          <Toaster position={"top-center"} />
+          <AppDataGridConfigProvider>
+            <RouterProvider router={router} />
+            <Toaster position={"top-center"} />
+          </AppDataGridConfigProvider>
         </SessionProvider>
       </SettingsProvider>
     </StrictMode>
