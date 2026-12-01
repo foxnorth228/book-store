@@ -1,7 +1,8 @@
 import { Server, ServerCredentials, status } from "@grpc/grpc-js";
 import { type AuthServiceServer, registerAuthService } from "@org/grpc";
 import fp from "fastify-plugin";
-import { checkHaveUserPermission } from "../libs/prisma-utils/check-have-user-permission";
+import { checkHaveUserPermission } from "../libs/access/check-have-user-permission";
+import { pluginMeta } from "./_config";
 
 const grpcError = (code: status, message: string) =>
   Object.assign(new Error(message), { code, details: message });
@@ -64,7 +65,7 @@ const grpcServerPlugin = fp(
       });
     });
   },
-  { name: "grpc-server", fastify: "5.x", dependencies: ["prisma"] },
+  pluginMeta.grpcServer,
 );
 
 declare module "fastify" {

@@ -17,6 +17,7 @@ export async function verificationRoutes(module: FastifyInstance) {
   );
 
   module.route({
+    config: { access: { public: true } },
     method: authContracts.passwordReset.requestOtpCode.method,
     url: `${authContracts.passwordReset.prefix}${authContracts.passwordReset.requestOtpCode.path}`,
     schema: {
@@ -33,6 +34,7 @@ export async function verificationRoutes(module: FastifyInstance) {
   });
 
   module.route({
+    config: { access: { public: true } },
     method: authContracts.passwordReset.verifyOtpCode.method,
     url: `${authContracts.passwordReset.prefix}${authContracts.passwordReset.verifyOtpCode.path}`,
     schema: {
@@ -49,6 +51,7 @@ export async function verificationRoutes(module: FastifyInstance) {
   });
 
   module.route({
+    config: { access: { public: true } },
     method: authContracts.passwordReset.updatePassword.method,
     url: `${authContracts.passwordReset.prefix}${authContracts.passwordReset.updatePassword.path}`,
     schema: {

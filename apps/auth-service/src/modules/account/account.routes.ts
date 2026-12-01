@@ -19,6 +19,7 @@ export async function accountRoutes(module: FastifyInstance) {
   );
 
   module.route({
+    config: { access: { public: true } },
     method: authContracts.login.method,
     url: authContracts.login.path,
     schema: {
@@ -34,6 +35,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { public: true } },
     method: authContracts.register.method,
     url: authContracts.register.path,
     schema: {
@@ -58,6 +60,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { authenticated: true } },
     method: authContracts.session.refresh.method,
     url: `${authContracts.session.prefix}${authContracts.session.refresh.path}`,
     schema: {
@@ -71,6 +74,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { authenticated: true } },
     method: authContracts.session.logout.method,
     url: `${authContracts.session.prefix}${authContracts.session.logout.path}`,
     schema: {
@@ -84,6 +88,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { public: true } },
     method: authContracts.admin.login.method,
     url: `${authContracts.admin.prefix}${authContracts.admin.login.path}`,
     schema: {
@@ -99,6 +104,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { authenticated: true } },
     method: authContracts.admin.session.refresh.method,
     url: `${authContracts.admin.prefix}${authContracts.admin.session.prefix}${authContracts.admin.session.refresh.path}`,
     schema: {
@@ -112,6 +118,7 @@ export async function accountRoutes(module: FastifyInstance) {
     },
   });
   module.route({
+    config: { access: { authenticated: true } },
     method: authContracts.admin.session.logout.method,
     url: `${authContracts.admin.prefix}${authContracts.admin.session.prefix}${authContracts.admin.session.logout.path}`,
     schema: {

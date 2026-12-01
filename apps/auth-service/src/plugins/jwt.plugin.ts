@@ -1,5 +1,6 @@
 import { createJwtPlugin } from "@org/fastify-plugins";
 import fp from "fastify-plugin";
+import { pluginMeta } from "./_config";
 
 const jwtPlugin = fp(async (app) => {
   await app.register(
@@ -14,6 +15,6 @@ const jwtPlugin = fp(async (app) => {
       },
     }),
   );
-});
+}, pluginMeta.jwt);
 
 export default jwtPlugin;

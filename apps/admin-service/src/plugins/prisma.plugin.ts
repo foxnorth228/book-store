@@ -5,23 +5,21 @@ import fp from "fastify-plugin";
 
 import { DATABASE_PATH_NAME } from "../config/config";
 import { PrismaClient } from "../libs/prisma/client";
+import { pluginMeta } from "./_config";
 
-const prismaPlugin = fp(
-  async (app) => {
-    const adapter = new PrismaPg({
-      connectionString: getDBUrlByConfig(app.config.env),
-    });
+const prismaPlugin = fp(async (app) => {
+  const adapter = new PrismaPg({
+    connectionString: getDBUrlByConfig(app.config.env),
+  });
 
-    app.register(
-      createPrismaPlugin({
-        decoratorName: DATABASE_PATH_NAME,
-        PrismaClient,
-        prismaClientOptions: { adapter },
-      }),
-    );
-  },
-  { name: "prisma", fastify: "5.x" },
-);
+  app.register(
+    createPrismaPlugin({
+      decoratorName: DATABASE_PATH_NAME,
+      PrismaClient,
+      prismaClientOptions: { adapter },
+    }),
+  );
+}, pluginMeta.prisma);
 
 declare module "fastify" {
   interface FastifyInstance {

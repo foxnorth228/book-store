@@ -15,6 +15,7 @@ export async function buildApp(opts: ServerOptions) {
   await app.register(AutoLoad, {
     dir: path.join(__dirname, "plugins"),
     options: { ...opts },
+    ignorePattern: /^_config\.ts$/,
   });
 
   // modules

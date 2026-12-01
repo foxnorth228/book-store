@@ -2,6 +2,7 @@ import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
 import { FastifyInstance } from "fastify";
 import fp from "fastify-plugin";
+import { pluginMeta } from "./_config";
 
 export default fp(
   async function (fastify: FastifyInstance) {
@@ -31,5 +32,6 @@ export default fp(
       },
     });
   },
-  { name: "swagger" },
+
+  pluginMeta.swagger,
 );
