@@ -27,7 +27,7 @@ export function DataGridFooter<TData extends RowData>({
           : [...sizes, pageSize].sort((a, b) => a - b);
 
         return (
-          <div className="flex w-full items-center justify-between gap-4">
+          <div className="flex w-full items-center justify-between gap-4 p-2">
             <div className="flex items-center gap-3">
               <Field orientation="horizontal" className="w-fit">
                 <Field.Label id="data-grid-page-size-label">{m.rowsPerPage}</Field.Label>

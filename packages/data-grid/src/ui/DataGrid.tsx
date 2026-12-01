@@ -12,14 +12,19 @@ import { useDataGridConfig } from "../config/data-grid-config";
 function DataGridComponent<TData extends RowData>(props: DataGridProps<TData>) {
   const table = useDataGrid(props);
 
-  const leafColumnCount =
-    table.getVisibleLeafColumns?.().length ?? table.getAllLeafColumns().length;
-
   const config = useDataGridConfig();
 
+  const leafColumns = table.getVisibleLeafColumns?.() ?? table.getAllLeafColumns();
+  const leafColumnCount = leafColumns.length;
+
   return (
-    <div>
-      <BaseUITable>
+    <div className="w-full">
+      <BaseUITable className="w-full table-fixed">
+        <colgroup>
+          {leafColumns.map((column) => (
+            <col key={column.id} style={{ width: column.getSize() }} />
+          ))}
+        </colgroup>
         <BaseUITable.Header>
           {table.getHeaderGroups().map((headerGroup) => (
             <BaseUITable.Row key={headerGroup.id}>

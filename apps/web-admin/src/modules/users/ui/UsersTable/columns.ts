@@ -20,6 +20,7 @@ export const useColumns = () => {
         columnHelper.accessor("email", {
           header: "Email",
           cell: (info) => info.getValue() ?? "—",
+          size: 150,
         }),
         columnHelper.accessor(
           (row) => [row.firstName, row.surname].filter(Boolean).join(" ") || null,
@@ -28,20 +29,24 @@ export const useColumns = () => {
             header: "Name",
             cell: (info) => info.getValue() ?? "—",
             enableSorting: false,
+            size: 150,
           },
         ),
         columnHelper.accessor("nickname", {
           header: "Nickname",
           cell: (info) => info.getValue() ?? "—",
           enableSorting: false,
+          size: 150,
         }),
         columnHelper.accessor("emailVerifiedAt", {
           header: "Email verified",
           cell: (info) => formatDateTime(info.getValue(), i18n.language),
+          size: 150,
         }),
         columnHelper.accessor("accountCreatedAt", {
           header: "Registered",
           cell: (info) => formatDateTime(info.getValue(), i18n.language),
+          size: 150,
         }),
       ]),
     [t, i18n],

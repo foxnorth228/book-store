@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute, redirect } from "@tanstack/react-router";
 
-import { useSessionStore } from "@modules/auth";
+import { signOut, useSessionStore } from "@modules/auth";
 import { AuthRole } from "@org/contracts";
 import { AppHeader } from "@widgets/AppHeader";
 import { AppSidebar } from "@widgets/AppSidebar";
@@ -10,7 +10,17 @@ export const Route = createFileRoute("/_authenticated")({
   beforeLoad: async ({ location }) => {
     const session = useSessionStore.getState();
 
-    if (!session.isAuthenticated && !session.user?.roles.includes(AuthRole.ADMIN)) {
+    if (session.isAuthenticated && !session.user?.roles.includes(AuthRole.ADMIN)) {
+      await signOut();
+      throw redirect({
+        to: "/login",
+        search: {
+          redirect: location.href,
+        },
+      });
+    }
+
+    if (!session.isAuthenticated) {
       throw redirect({
         to: "/login",
         search: {
@@ -26,7 +36,7 @@ export const Route = createFileRoute("/_authenticated")({
         <Page.Body>
           <AppHeader />
           <Page.Main>
-            <Page.Content className="flex items-center justify-center">
+            <Page.Content className="flex justify-center">
               <Outlet />
             </Page.Content>
           </Page.Main>

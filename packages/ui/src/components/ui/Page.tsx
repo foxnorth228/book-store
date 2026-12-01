@@ -51,7 +51,9 @@ export const PageFooter: FC<BaseComponentProps> = ({ children, className }) => {
 };
 
 export const PageContent: FC<BaseComponentProps> = ({ children, className }) => {
-  return <div className={cn("mx-auto w-[calc(100%-48px)] max-w-7xl", className)}>{children}</div>;
+  return (
+    <div className={cn("my-3.75 mx-auto w-[calc(100%-48px)] max-w-7xl", className)}>{children}</div>
+  );
 };
 
 export const PageBody: FC<BaseComponentProps> = ({ children, className }) => {

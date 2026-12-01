@@ -1,4 +1,5 @@
 import {
+  columnSizingFeature,
   createPaginatedRowModel,
   createSortedRowModel,
   rowPaginationFeature,
@@ -12,6 +13,7 @@ import { DataGridOptionProps } from "./types/data-grid-props";
 
 export const createDataGridFeatures = ({ sorting, pagination }: DataGridOptionProps) => {
   return tableFeatures({
+    columnSizingFeature,
     ...(sorting?.enabled && {
       rowSortingFeature,
       sortFns: {

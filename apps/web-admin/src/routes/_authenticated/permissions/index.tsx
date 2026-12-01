@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/permissions/")({
   beforeLoad: () => {
-    checkRequiredRoutePermission(routeConfig.permissions.permission);
+    checkRequiredRoutePermission(routeConfig.roles.permission);
   },
   component: RouteComponent,
 });
